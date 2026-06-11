@@ -31,40 +31,41 @@ namespace Core
             return spriteHp;
         }
 
-        static public void DrawSprite(Vector2 position, string name, bool IsPlayerUnit = false)
+        static public void DrawSprite(Vector2 position, string name, bool IsPlayerUnit = false, bool IsCellChaged = true)
         {
-            int x = (int)position[0];
-            int y = (int)position[1];
-            Console.SetCursorPosition(x, y);
-            if (name == "wall")
+            if (IsCellChaged)
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-            }
-
-            if (name == "water")
-            {
-                Console.ForegroundColor = ConsoleColor.Blue;
-            }
-            if (IsPlayerUnit)
-            {
-                Console.ForegroundColor = ConsoleColor.Green;
-            }
-
-
-
-
-            for (int i = 0; i < GetSpriteData()[name].GetLength(0); i++)
-            {
-                for (int j = 0; j < GetSpriteData()[name].GetLength(1); j++)
+                int x = (int)position[0];
+                int y = (int)position[1];
+                Console.SetCursorPosition(x, y);
+                if (name == "wall")
                 {
-                    Console.SetCursorPosition(x + i, y + j);
-                    if (GetSpriteData()[name][i, j] != ' ')
+                    Console.ForegroundColor = ConsoleColor.Red;
+                }
+
+                if (name == "water")
+                {
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                }
+                if (IsPlayerUnit)
+                {
+                    Console.ForegroundColor = ConsoleColor.Green;
+                }
+
+
+                for (int i = 0; i < GetSpriteData()[name].GetLength(0); i++)
+                {
+                    for (int j = 0; j < GetSpriteData()[name].GetLength(1); j++)
                     {
-                        Console.Write(GetSpriteData()[name][i, j]);
+                        Console.SetCursorPosition(x + i, y + j);
+                        if (GetSpriteData()[name][i, j] != ' ')
+                        {
+                            Console.Write(GetSpriteData()[name][i, j]);
+                        }
                     }
                 }
+                Console.ForegroundColor = ConsoleColor.White;
             }
-            Console.ForegroundColor = ConsoleColor.White;
         }
 
 

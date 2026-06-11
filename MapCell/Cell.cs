@@ -13,6 +13,8 @@ namespace MapCell
 
         public string name { get; private set; }
 
+        public bool isChanged { get; set; } = true;
+
         public Cell(int x, int y, string name)
         {
             this.name = name;
@@ -33,6 +35,7 @@ namespace MapCell
         {
             this.name = name;
             hp = SpriteRepository.GetSpriteHp()[name];
+            isChanged = true;
         }
     }
 }

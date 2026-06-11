@@ -91,6 +91,7 @@ namespace Core
                 for (int j = 0; j < height; j++)
                 {
                     SpriteRepository.DrawSprite(new Vector2(cellSize * i, cellSize * j), mapInstance.GetMap()[i, j].name);
+                    mapInstance.GetMap()[i, j].isChanged = false;
                 }
             }
 
@@ -103,7 +104,7 @@ namespace Core
             List<BaseTank> tanks = tanksInstance.GetTanks().ToList();
             foreach (BaseTank tank in tanks)
             {
-                SpriteRepository.DrawSprite(cellSize * tank.GetPosition(), "tank", tank.IsPlayerUnit);
+                SpriteRepository.DrawSprite(cellSize * tank.GetPosition(), "tank", IsPlayerUnit: tank.IsPlayerUnit);
             }
 
         }
